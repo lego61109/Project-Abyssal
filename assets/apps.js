@@ -1,5 +1,5 @@
 // The Google script's web app address goes here. It ends in /exec
-const APPS_URL='';
+const APPS_URL='https://script.google.com/macros/s/AKfycbyxTwKlCZL1F0iHpkd9npwEol23zY70yIcXnbVTdPr0pRK0peH8QheuuM7mNOJk-AI/exec';
 
 // Talks to the Google script. Gives back its answer, or throws an Error with a message to show.
 async function askApps(body){
