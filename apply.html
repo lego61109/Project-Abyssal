@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mod Application - Project Abyssal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#0700c4;--foam:#e2fbf7;--soft:#c3d4ff;--screen:#02023a;--glow:#5cffd2;--line:#3a45ea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--blue)}
+body{margin:0;background:var(--blue);color:var(--foam);font:400 17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+h1,h2,p,ul,fieldset{margin:0}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:3px}
+main{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px)}
+.back{display:inline-block;padding:10px 0;color:var(--soft)}
+.px{display:block;width:min(100%,440px);height:auto;overflow:visible;margin:14px 0 22px}
+.intro{font-size:20px;max-width:34em}
+.note{margin-top:18px;color:var(--soft);max-width:38em}
+
+.pc{margin-top:36px;padding:clamp(10px,2vw,22px);border-radius:14px;background:linear-gradient(#5b6cff,#3a45ea);box-shadow:0 14px 0 #02006e}
+.crt{background:var(--screen);border-radius:8px;padding:clamp(20px,4vw,44px);box-shadow:inset 0 0 0 4px #01011c}
+.step{color:var(--soft)}
+h2{color:var(--glow);font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:600;outline:none}
+.help{margin-top:6px;color:var(--soft)}
+.q{border:0;border-top:3px solid var(--line);padding:18px 0 0;margin-top:30px}
+.q legend{float:left;width:100%;padding:0;margin-bottom:10px}
+.q legend+*{clear:both}
+.q legend,.q>label.t{display:block;font-size:19px;font-weight:600;line-height:1.35;color:#fff}
+.q>label.t{margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer}
+.opt:hover{background:#ffffff14}
+.opt:has(:checked){background:#3a45ea66}
+.opt input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--glow)}
+input[type=text],textarea{width:100%;font:inherit;color:#fff;background:#01011c;border:2px solid var(--line);border-radius:8px;padding:11px 14px}
+textarea{min-height:120px;resize:vertical;display:block}
+.opt-note{font-weight:400;color:var(--soft)}
+.nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+button{font:inherit;min-height:48px;padding:10px 24px;border-radius:8px;border:2px solid var(--soft);background:none;color:var(--foam);cursor:pointer}
+button:hover{background:#ffffff1f}
+.go{border:0;background:var(--glow);color:#02231f;font-weight:600;box-shadow:0 5px 0 #12806c}
+.go:hover{background:#9affe4}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #12806c}
+.error{margin-top:16px;color:#ffd23e}
+button:disabled{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">Back to Project Abyssal</a>
+  <h1 id="title" aria-label="Apply to be a Mod"></h1>
+  <p class="intro">Want to be a Mod in Project Abyssal? Fill this out and answer the quiz honestly.</p>
+  <p class="note">Mod is a job, not just a reward. You're picked on how you answer, how you act in game, and whether you'd be fair to everyone. Mod can be taken away at any time if the rules are broken.</p>
+
+  <div class="pc"><div class="crt">
+    <form id="form" autocomplete="off"></form>
+
+    <section id="young" hidden>
+      <h2 tabindex="-1">You can't apply yet</h2>
+      <p class="help">You need to be 13 or older to be a Mod. You can still play Project Abyssal.</p>
+    </section>
+
+    <section id="closed" hidden>
+      <h2 tabindex="-1">Mod applications aren't open yet</h2>
+      <p class="help">Check back soon.</p>
+    </section>
+
+    <section id="done" hidden>
+      <h2 tabindex="-1">Application submitted</h2>
+      <p class="help">The owner will read it and contact you on Discord if you're picked.</p>
+    </section>
+  </div></div>
+</main>
+
+<script src="assets/apps.js"></script>
+<script>
+{
+  // Questions: text = one line, long = big box, pick = choose one, ticks = must tick all
+  const text=(q,o)=>({q,kind:'text',...o}),long=(q,o)=>({q,kind:'long',...o}),
+        pick=(q,...opts)=>({q,kind:'pick',opts}),ticks=(q,...opts)=>({q,kind:'ticks',opts});
+  const AGE='Are you 13 or older?';
+  const PAGES=[
+    {name:'About you',help:"Don't put your real name, address, school or anything personal here.",items:[
+      text('In-game name'),
+      text("Discord username (so we can contact you if you're picked)"),
+      pick(AGE,'Yes','No'),
+      pick('How long have you played Project Abyssal?','Less than a week','1–4 weeks','1–3 months','More than 3 months'),
+      pick('How much do you play each week?','Less than 2 hours','2–5 hours','5–10 hours','More than 10 hours'),
+      pick('Have you ever been banned or warned in Project Abyssal (or any other game)?','No','Yes'),
+      long('If yes, what happened? (Being honest here counts for you, not against you.)',{optional:true}),
+    ]},
+    {name:'Mod quiz',help:'What would you do as a Mod? Pick the best answer.',items:[
+      pick('A player reports someone for hacking but has no video or proof. What do you do?','Ban them straight away, reports are always right','Join their lobby and watch the player yourself before doing anything','Ignore the report','Tell everyone in the lobby that the player is hacking'),
+      pick("Your best friend asks you to give them every cosmetic because you're a mod now. What do you do?","Give them just a few so it isn't noticed",'Say no. Mod perks are only for mods, and giving them away breaks the rules','Sell the cosmetics to them',"Give them everything, they're your friend"),
+      pick("A player is being annoying (following you, being loud) but isn't breaking any rules. What do you do?",'Ban them','Freeze or fling them to get back at them',"Leave them alone, or switch lobbies. Annoying isn't bannable",'Make fun of them in front of the lobby'),
+      pick('A player says slurs or is hateful in voice or text chat. What should you do?','Get proof (clip or screenshot), then mute / ban as the rules say','Say it back to them',"Do nothing, it's just words",'Kick everyone from the lobby'),
+      pick('When is it OK to use mod powers in a normal lobby?','Only to moderate rule-breakers or to test something for the owner','To win tag games',"Whenever you want, you're a mod",'To show off to new players'),
+      pick('You see another mod abusing their powers (banning people for fun, giving out cosmetics). What do you do?','Join in, it looks fun','Get proof and report it privately to the owner','Ban the other mod yourself',"Ignore it, it's not your problem"),
+      pick('A banned player messages you saying sorry and begs to be unbanned. What do you do?',"Tell them to appeal to the owner, don't unban them yourself",'Block them and tell everyone what they did','Unban them if they give you something','Unban them, they said sorry'),
+      pick('You find a bug that lets players fly or go through walls. What do you do?','Make a video showing everyone how to do it',"Tell the owner privately and don't show anyone else",'Keep it a secret forever','Use it in lobbies to win'),
+      pick('What does "high priority reports" mean for you?','Your reports get checked first, so only report real rule-breakers with proof','You can report other mods to get them removed',"You don't need proof anymore",'You can report anyone and they get banned automatically'),
+      pick('Someone asks how you got the Forest Guide stick. What do you say?',"Tell them they'll never get one","Brag and say you're better than them",'Pretend you found it somewhere secret',"It's a mod perk, and tell them how mod applications work"),
+      pick("The owner shows mods an update that isn't out yet. Can you share it?",'Only tell a few friends','Yes, post it everywhere','No, keep anything unreleased private until the owner shares it','Only if people ask nicely'),
+      pick("A new player doesn't know how to play. What do you do?",'Help them out and show them the basics','Tag them over and over','Tell them to leave','Ignore them'),
+      pick("You're not sure if something someone did is bannable. What do you do?",'Ban them just in case','Ask the lobby to vote','Ask the owner before doing anything',"Warn them that you'll ban them next time no matter what"),
+      pick('Can a mod give mod to someone else?','Yes, to anyone','Yes, if they pay you','Yes, but only to friends','No, only the owner can'),
+      pick('True or false: you can ban someone because they tagged you a lot.','False','True'),
+      pick('Someone offers you real money or items for a ban on another player. What do you do?','Ask for more','Say no and tell the owner','Take it, nobody will know',"Take it but don't ban anyone"),
+    ]},
+    {name:'In your own words',help:'No right or wrong answers here. The owner reads these to pick the right person.',items:[
+      long('Why do you want to be a Mod?'),
+      long('What would you do to make Project Abyssal better or more fun?'),
+      long("Two players say the other one was hacking, and both are angry. Explain step by step how you'd handle it."),
+      long('Why should you be picked over someone else?'),
+    ]},
+    {name:'Mod rules',items:[
+      ticks('Tick every box to agree to the mod rules','I will only use mod powers to moderate or test, never to show off or win','I will never give mod perks or cosmetics to other players','I will always get proof before banning anyone','I will keep unreleased updates and mod info private',"I will treat every player fairly, including people I don't like",'I understand mod can be removed at any time if I break these rules'),
+    ]},
+  ];
+
+  const $=id=>document.getElementById(id),form=$('form');
+  const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+  // Pixel title, same lettering as the home page
+  const FONT={A:'01110 10001 10001 11111 10001 10001 10001',P:'11110 10001 10001 11110 10000 10000 10000',L:'10000 10000 10000 10000 10000 10000 11111',Y:'10001 10001 01010 00100 00100 00100 00100'};
+  const d=[...'APPLY'].map((c,i)=>FONT[c].split(' ').map((row,y)=>[...row].map((b,x)=>b==='1'?`M${i*6+x} ${y}h1.02v1.02h-1.02z`:'').join('')).join('')).join('');
+  const colors=['#b6ffe0','#5cffd2','#2eeaf0','#35b8ff','#5b86ff','#8d68ff','#e06cf0'];
+  $('title').innerHTML=`<svg class="px" viewBox="0 0 29 7" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="29" y1="0" y2="0">${colors.map((c,i)=>`<stop offset="${i/6}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="${d}" fill="#020a18" stroke="#020a18" stroke-width=".7" stroke-linejoin="round"/><path d="${d}" fill="url(#g)"/></svg>`;
+
+  // Build the four pages
+  const sections=PAGES.map((p,n)=>{
+    const s=el('section',{hidden:n>0},el('p',{className:'step',textContent:`Page ${n+1} of ${PAGES.length}`}),el('h2',{tabIndex:-1,textContent:p.name}));
+    if(p.help)s.append(el('p',{className:'help',textContent:p.help}));
+    p.items.forEach((it,i)=>{
+      const name=it.name=`q${n}_${i}`;
+      if(it.opts){
+        const many=it.kind==='ticks';
+        s.append(el('fieldset',{className:'q'},el('legend',{textContent:it.q}),...it.opts.map(o=>
+          el('label',{className:'opt'},el('input',{type:many?'checkbox':'radio',name,value:o,required:true}),el('span',{textContent:o})))));
+      }else{
+        const box=el(it.kind==='long'?'textarea':'input',{id:name,name,required:!it.optional,maxLength:it.kind==='long'?1500:60});
+        if(it.kind==='text')box.type='text';
+        const label=el('label',{className:'t',htmlFor:name,textContent:it.q});
+        if(it.optional)label.append(el('span',{className:'opt-note',textContent:' Optional'}));
+        s.append(el('div',{className:'q'},label,box));
+      }
+    });
+    const nav=el('div',{className:'nav'});
+    if(n)nav.append(el('button',{type:'button',textContent:'Back',onclick:()=>show(n-1)}));
+    nav.append(el('button',{type:'submit',className:'go',textContent:n<PAGES.length-1?'Next':'Submit'}));
+    s.append(nav,el('p',{className:'error',role:'alert'}));form.append(s);return s;
+  });
+
+  let page=0;
+  const reveal=box=>{
+    for(const b of [...sections,$('young'),$('done')])b.hidden=b!==box;
+    box.querySelector('h2').focus({preventScroll:true});
+    document.querySelector('.pc').scrollIntoView();
+  };
+  const show=n=>{page=n;reveal(sections[n])};
+  const answers=()=>new FormData(form);
+
+  // Checks only the page being looked at, and points at the first missing answer
+  const valid=s=>{
+    for(const f of s.querySelectorAll('input,textarea')){
+      f.setCustomValidity(f.type!=='radio'&&f.type!=='checkbox'&&f.required&&!f.value.trim()?'Please fill this in.':'');
+      if(!f.reportValidity())return false;
+    }
+    return true;
+  };
+  // No Google script connected yet, so don't let anyone fill it in for nothing
+  if(!APPS_URL){form.hidden=true;$('closed').hidden=false}
+
+  form.noValidate=true;
+  form.oninput=e=>e.target.setCustomValidity('');
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(!valid(sections[page]))return;
+    const a=answers(),age=PAGES[0].items.find(i=>i.q===AGE).name;
+    if(a.get(age)==='No'){form.reset();reveal($('young'));return}
+    if(page<PAGES.length-1){show(page+1);return}
+    const go=sections[page].querySelector('.go'),error=sections[page].querySelector('.error');
+    go.disabled=true;go.textContent='Submitting...';error.textContent='';
+    try{
+      await askApps({action:'submit',answers:PAGES.flatMap(p=>p.items.map(it=>({page:p.name,q:it.q,a:a.getAll(it.name).map(v=>v.trim()).filter(Boolean).join('\n')})))});
+      form.reset();
+      reveal($('done'));
+    }catch(err){error.textContent=err.message}
+    go.disabled=false;go.textContent='Submit';
+  };
+}
+</script>
+</body>
+</html>

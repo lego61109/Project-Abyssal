@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff - Project Abyssal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--blue:#0700c4;--foam:#e2fbf7;--soft:#c3d4ff;--screen:#02023a;--glow:#5cffd2;--line:#3a45ea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--blue)}
+body{margin:0;background:var(--blue);color:var(--foam);font:400 17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+h1,h2,p,ul,fieldset{margin:0}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:3px}
+main{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px)}
+.back{display:inline-block;padding:10px 0;color:var(--soft)}
+.px{display:block;width:min(100%,440px);height:auto;overflow:visible;margin:14px 0 22px}
+.intro{font-size:20px;max-width:34em}
+.note{margin-top:18px;color:var(--soft);max-width:38em}
+
+.pc{margin-top:36px;padding:clamp(10px,2vw,22px);border-radius:14px;background:linear-gradient(#5b6cff,#3a45ea);box-shadow:0 14px 0 #02006e}
+.crt{background:var(--screen);border-radius:8px;padding:clamp(20px,4vw,44px);box-shadow:inset 0 0 0 4px #01011c}
+.step{color:var(--soft)}
+h2{color:var(--glow);font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:600;outline:none}
+.help{margin-top:6px;color:var(--soft)}
+.q{border:0;border-top:3px solid var(--line);padding:18px 0 0;margin-top:30px}
+.q legend{float:left;width:100%;padding:0;margin-bottom:10px}
+.q legend+*{clear:both}
+.q legend,.q>label.t{display:block;font-size:19px;font-weight:600;line-height:1.35;color:#fff}
+.q>label.t{margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer}
+.opt:hover{background:#ffffff14}
+.opt:has(:checked){background:#3a45ea66}
+.opt input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--glow)}
+input[type=text],textarea{width:100%;font:inherit;color:#fff;background:#01011c;border:2px solid var(--line);border-radius:8px;padding:11px 14px}
+textarea{min-height:120px;resize:vertical;display:block}
+.opt-note{font-weight:400;color:var(--soft)}
+.nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+button{font:inherit;min-height:48px;padding:10px 24px;border-radius:8px;border:2px solid var(--soft);background:none;color:var(--foam);cursor:pointer}
+button:hover{background:#ffffff1f}
+.go{border:0;background:var(--glow);color:#02231f;font-weight:600;box-shadow:0 5px 0 #12806c}
+.go:hover{background:#9affe4}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #12806c}
+.error{margin-top:16px;color:#ffd23e}
+button:disabled{opacity:.6;cursor:default}
+#pass{max-width:420px}
+.list{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px}
+.list button{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;text-align:left;border-color:var(--line)}
+.list b{font-weight:600;color:#fff;overflow-wrap:anywhere}
+.list span{color:var(--soft)}
+h3{margin:34px 0 0;color:var(--glow);font-size:24px;font-weight:600}
+dl{margin:0}
+dt{margin-top:18px;padding-top:14px;border-top:3px solid var(--line);font-weight:600;color:#fff}
+dd{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">Back to Project Abyssal</a>
+  <div class="pc"><div class="crt">
+    <form id="login">
+      <h1 style="font-size:inherit;font-weight:inherit"><label for="pass">Password</label></h1>
+      <input id="pass" type="password" required autocomplete="current-password" style="margin-top:8px;width:100%;font:inherit;color:#fff;background:#01011c;border:2px solid var(--line);border-radius:8px;padding:11px 14px">
+      <div class="nav"><button class="go">Open</button></div>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <section id="all" hidden>
+      <h2 tabindex="-1">Mod applications</h2>
+      <p class="help" id="count"></p>
+      <ul class="list" id="list"></ul>
+    </section>
+
+    <section id="one" hidden>
+      <p class="step" id="where"></p>
+      <h2 tabindex="-1" id="who" style="overflow-wrap:anywhere"></h2>
+      <div id="answers"></div>
+      <div class="nav">
+        <button type="button" id="back">All applications</button>
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+  </div></div>
+</main>
+<script src="assets/apps.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  // Answers only ever go in as plain text, so nobody can slip code into an application
+  const el=(tag,text,...kids)=>{const e=document.createElement(tag);if(text)e.textContent=text;e.append(...kids);return e};
+  let apps=[];
+  const when=a=>new Date(a.date).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});
+  const nameOf=a=>a.answers[0]?.a||'(no name)';
+  const reveal=id=>{
+    for(const k of ['login','all','one'])$(k).hidden=k!==id;
+    $(id).querySelector('h2').focus({preventScroll:true});scrollTo(0,0);
+  };
+  const open=i=>{
+    const a=apps[i],box=$('answers');
+    $('where').textContent=`Application ${i+1} of ${apps.length}, sent ${when(a)}`;
+    $('who').textContent=nameOf(a);
+    box.replaceChildren();
+    let page,dl;
+    for(const x of a.answers){
+      if(x.page!==page){page=x.page;dl=el('dl');box.append(el('h3',page),dl)}
+      dl.append(el('dt',x.q),el('dd',x.a||'(left blank)'));
+    }
+    $('prev').disabled=!i;$('next').disabled=i===apps.length-1;
+    $('prev').onclick=()=>open(i-1);$('next').onclick=()=>open(i+1);
+    reveal('one');
+  };
+  $('back').onclick=()=>reveal('all');
+  $('login').onsubmit=async e=>{
+    e.preventDefault();
+    const b=e.target.querySelector('button');
+    b.disabled=true;b.textContent='Opening...';$('error').textContent='';
+    try{
+      apps=(await askApps({action:'list',password:$('pass').value})).apps;
+      $('count').textContent=apps.length?`${apps.length} sent in, newest first. Pick one to read it.`:'Nobody has applied yet.';
+      $('list').replaceChildren(...apps.map((a,i)=>{
+        const row=el('button','',el('b',nameOf(a)),el('span',when(a)));
+        row.type='button';row.onclick=()=>open(i);return el('li','',row);
+      }));
+      reveal('all');
+    }catch(err){$('error').textContent=err.message}
+    $('pass').value='';b.disabled=false;b.textContent='Open';
+  };
+}
+</script>
+</body>
+</html>
