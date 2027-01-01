@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Abyssal</title>
+<meta name="description" content="Project Abyssal, a Gorilla Tag VR fan game with Gilla, set in the deep sea.">
+<meta property="og:title" content="Project Abyssal">
+<meta property="og:description" content="Gorilla Tag VR fan game with Gilla, set in the deep sea.">
+<meta property="og:image" content="https://lego61109.github.io/Project-Abyssal/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#040f22;--water:#0c5468;--foam:#e2fbf7;--soft:#93c9d0;--screen:#03142a;--glow:#5cffd2}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--foam);font:400 17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:4px}
+.px{display:block;width:100%;height:auto;overflow:visible}
+
+/* first screen */
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;background:linear-gradient(100deg,#0b4a60,#06203c 70%)}
+.hero img{display:block;width:100%;height:auto}
+.get{padding:32px clamp(24px,3.4vw,60px)}
+.get h1{max-width:430px}
+.get p{margin-top:24px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:24em}
+.dl{display:flex;align-items:center;justify-content:center;gap:14px;max-width:430px;min-height:68px;margin-top:28px;padding:12px 24px;border-radius:10px;background:var(--glow);color:#02231f;font-size:23px;font-weight:600;text-decoration:none;box-shadow:0 6px 0 #12806c;transition:transform .12s,box-shadow .12s}
+.dl[hidden]{display:none}
+.dl:hover{background:#9affe4}
+.dl:active{transform:translateY(5px);box-shadow:0 1px 0 #12806c}
+.dl svg{width:26px;flex:none}
+.get .file{margin-top:20px;font-size:16px;color:var(--soft)}
+
+/* the in-game computer */
+.install{background:var(--water);padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.pc{max-width:1080px;margin:auto;padding:clamp(12px,2vw,26px);border-radius:14px;background:linear-gradient(#4f8794,#2f6273);box-shadow:0 14px 0 #06303f}
+.crt{background:var(--screen);color:#c8f6f0;border-radius:8px;padding:clamp(22px,4vw,48px);box-shadow:inset 0 0 0 4px #010814}
+.crt h2{color:var(--glow);font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:600}
+.crt ol{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.crt li{border-top:4px solid #1b6a78;padding-top:14px}
+.crt b{display:block;font-size:21px;font-weight:600;color:#fff}
+
+footer{padding:32px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;color:var(--soft);font-size:16px}
+footer button,#skip{font:inherit;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--soft);background:none;color:var(--foam);cursor:pointer}
+footer button:hover,#skip:hover{background:#ffffff1f}
+
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .get{padding:28px max(5vw,16px) 44px}
+ .get h1,.dl{max-width:none}
+ .crt ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.crt ol{grid-template-columns:minmax(0,1fr);gap:20px}}
+
+/* intro: the sign flickers on, lights up the water, then you go through it */
+#intro{display:none;position:fixed;inset:0;z-index:9;background:#01060f;overflow:hidden;place-items:center;cursor:pointer}
+.playing #intro{display:grid}
+.playing{overflow:hidden}
+#room{position:absolute;inset:0;background:linear-gradient(#01060fb3,#01060fb3),url(assets/banner.jpg) center 58%/190% auto no-repeat;background-size:cover,max(190vw,215vh) auto;opacity:0;animation:room 1.5s 2.1s ease-out forwards}
+#sign{position:relative;width:min(76vw,120vh,1000px);animation:through .75s 4.1s cubic-bezier(.7,0,.9,.4) forwards}
+#sign svg+svg{margin-top:7%}
+#intro .off{fill:#0c2036}
+#intro .on{opacity:0;animation:flick .75s linear forwards}
+#intro{animation:gone .4s 4.5s forwards}
+#skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));background:#01060fcc}
+@keyframes flick{0%{opacity:0}12%,30%{opacity:.85}38%,62%{opacity:.12}72%,100%{opacity:1}}
+@keyframes room{to{opacity:1}}
+@keyframes through{to{transform:scale(7);opacity:0}}
+@keyframes gone{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.dl{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Project Abyssal intro">
+  <div id="room"></div>
+  <div id="sign" aria-hidden="true"></div>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+
+<div id="site">
+  <main>
+    <section class="hero">
+      <img src="assets/banner.jpg" width="1500" height="845" alt="Pixel art of three gorillas swimming in the deep sea, with a huge anglerfish behind them.">
+      <div class="get">
+        <h1 id="title" aria-label="Project Abyssal">Project Abyssal</h1>
+        <p>Gorilla Tag VR fan game with Gilla, set in the deep sea.</p>
+        <a class="dl" id="download" hidden>
+          <svg viewBox="0 0 13 13" fill="currentColor" aria-hidden="true"><path d="M5 0h3v5h3v1h-1v1H9v1H8v1H5V8H4V7H3V6H2V5h3zM0 10h2v1h9v-1h2v3H0z"/></svg>
+          Download APK
+        </a>
+        <p class="file" id="file">Download coming soon.</p>
+      </div>
+    </section>
+
+    <section class="install">
+      <div class="pc"><div class="crt">
+        <h2>How to install</h2>
+        <ol>
+          <li><b>1. Download it</b>Click the Download APK button above on your Quest.</li>
+          <li><b>2. Wait for it to finish</b>Give it time to download fully.</li>
+          <li><b>3. Open it in Files</b>Find the APK and open it with Package Installer.</li>
+          <li><b>4. Click Open</b>Do this when it's done installing.</li>
+        </ol>
+      </div></div>
+    </section>
+  </main>
+  <footer>
+    <span>Fan game. Not affiliated with Gorilla Tag or Gilla.</span>
+    <button id="replay" type="button">Replay intro</button>
+  </footer>
+</div>
+
+<script>
+{
+  // Pixel lettering, 5 x 7 blocks per letter
+  const FONT={
+    P:'11110 10001 10001 11110 10000 10000 10000',R:'11110 10001 10001 11110 10100 10010 10001',
+    O:'01110 10001 10001 10001 10001 10001 01110',J:'00111 00010 00010 00010 00010 10010 01100',
+    E:'11111 10000 10000 11110 10000 10000 11111',C:'01111 10000 10000 10000 10000 10000 01111',
+    T:'11111 00100 00100 00100 00100 00100 00100',A:'01110 10001 10001 11111 10001 10001 10001',B:'11110 10001 10001 11110 10001 10001 11110',
+    Y:'10001 10001 01010 00100 00100 00100 00100',S:'01111 10000 10000 01110 00001 00001 11110',L:'10000 10000 10000 10000 10000 10000 11111'};
+  const COLORS=['#b6ffe0','#5cffd2','#2eeaf0','#35b8ff','#5b86ff','#8d68ff','#e06cf0'];
+  let uid=0;
+  const word=(text,lit,start=0)=>{
+    const id='g'+uid++,w=text.length*6-1;
+    const letters=[...text].map((c,i)=>{
+      const d=FONT[c].split(' ').map((row,y)=>[...row].map((b,x)=>b==='1'?`M${i*6+x} ${y}h1.02v1.02h-1.02z`:'').join('')).join('');
+      return lit
+        ?`<path class="off" d="${d}"/><path class="on" style="animation-delay:${(.35+(start+i)*.14).toFixed(2)}s" fill="url(#${id})" d="${d}"/>`
+        :`<path d="${d}" fill="#020a18" stroke="#020a18" stroke-width=".7" stroke-linejoin="round"/><path fill="url(#${id})" d="${d}"/>`;
+    }).join('');
+    return `<svg class="px" viewBox="0 0 ${w} 7" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="${w}" y1="0" y2="0">${COLORS.map((c,i)=>`<stop offset="${i/6}" stop-color="${c}"/>`).join('')}</linearGradient></defs>${letters}</svg>`;
+  };
+  const $=id=>document.getElementById(id),root=document.documentElement;
+  $('title').innerHTML=word('PROJECT')+'<div style="height:14px"></div>'+word('ABYSSAL');
+
+  let timer;
+  const end=()=>{
+    clearTimeout(timer);
+    root.classList.remove('playing');
+    $('site').inert=false;
+    $('sign').innerHTML='';
+  };
+  const play=()=>{
+    scrollTo(0,0);
+    $('sign').innerHTML=word('PROJECT',true)+word('ABYSSAL',true,7);
+    root.classList.add('playing');
+    $('site').inert=true;
+    $('skip').focus({preventScroll:true});
+    timer=setTimeout(end,4950);
+  };
+  $('intro').onclick=end;
+  $('replay').onclick=play;
+  addEventListener('keydown',e=>{if(e.key==='Escape')end()});
+
+  // Shows the button once the latest GitHub release has an .apk attached
+  fetch('https://api.github.com/repos/lego61109/Project-Abyssal/releases/latest')
+    .then(r=>r.ok?r.json():null)
+    .then(rel=>{
+      const apk=rel?.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
+      if(!apk)return;
+      $('download').href=apk.browser_download_url;
+      $('download').hidden=false;
+      $('file').textContent=`${apk.name}, ${Math.round(apk.size/1048576)} MB`;
+    })
+    .catch(()=>{});
+
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+}
+</script>
+</body>
+</html>
