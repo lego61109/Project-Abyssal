@@ -8,72 +8,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:dark;--blue:#0700c4;--foam:#e2fbf7;--soft:#c3d4ff;--screen:#02023a;--glow:#5cffd2;--line:#3a45ea}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{background:var(--blue)}
-body{margin:0;background:var(--blue);color:var(--foam);font:400 17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif}
-h1,h2,p,ul,fieldset{margin:0}
-:focus-visible{outline:3px solid #ffd23e;outline-offset:3px}
-main{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px)}
-.back{display:inline-block;padding:10px 0;color:var(--soft)}
-.px{display:block;width:min(100%,440px);height:auto;overflow:visible;margin:14px 0 22px}
-.intro{font-size:20px;max-width:34em}
-.note{margin-top:18px;color:var(--soft);max-width:38em}
-
-.pc{margin-top:36px;padding:clamp(10px,2vw,22px);border-radius:14px;background:linear-gradient(#5b6cff,#3a45ea);box-shadow:0 14px 0 #02006e}
-.crt{background:var(--screen);border-radius:8px;padding:clamp(20px,4vw,44px);box-shadow:inset 0 0 0 4px #01011c}
-.step{color:var(--soft)}
-h2{color:var(--glow);font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:600;outline:none}
-.help{margin-top:6px;color:var(--soft)}
-.q{border:0;border-top:3px solid var(--line);padding:18px 0 0;margin-top:30px}
-.q legend{float:left;width:100%;padding:0;margin-bottom:10px}
-.q legend+*{clear:both}
-.q legend,.q>label.t{display:block;font-size:19px;font-weight:600;line-height:1.35;color:#fff}
-.q>label.t{margin-bottom:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer}
-.opt:hover{background:#ffffff14}
-.opt:has(:checked){background:#3a45ea66}
-.opt input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--glow)}
-input[type=text],textarea{width:100%;font:inherit;color:#fff;background:#01011c;border:2px solid var(--line);border-radius:8px;padding:11px 14px}
-textarea{min-height:120px;resize:vertical;display:block}
-.opt-note{font-weight:400;color:var(--soft)}
-.nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-button{font:inherit;min-height:48px;padding:10px 24px;border-radius:8px;border:2px solid var(--soft);background:none;color:var(--foam);cursor:pointer}
-button:hover{background:#ffffff1f}
-.go{border:0;background:var(--glow);color:#02231f;font-weight:600;box-shadow:0 5px 0 #12806c}
-.go:hover{background:#9affe4}
-.go:active{transform:translateY(4px);box-shadow:0 1px 0 #12806c}
-.error{margin-top:16px;color:#ffd23e}
-button:disabled{opacity:.6;cursor:default}
-</style>
+<link rel="stylesheet" href="assets/form.css">
 </head>
 <body>
 <main>
   <a class="back" href="./">Back to Project Abyssal</a>
-  <h1 id="title" aria-label="Apply to be a Mod"></h1>
-  <p class="intro">Want to be a Mod in Project Abyssal? Fill this out and answer the quiz honestly.</p>
-  <p class="note">Mod is a job, not just a reward. You're picked on how you answer, how you act in game, and whether you'd be fair to everyone. Mod can be taken away at any time if the rules are broken.</p>
+  <div class="banner" id="title" aria-hidden="true"></div>
+  <div class="card head">
+    <h1 tabindex="-1" id="top">Project Abyssal Mod Application</h1>
+    <div id="about">
+      <p>Want to be a Mod in Project Abyssal? Fill this out and answer the quiz honestly.</p>
+      <p>Mod is a job, not just a reward. You're picked on how you answer, how you act in game, and whether you'd be fair to everyone. Mod can be taken away at any time if the rules are broken.</p>
+    </div>
+    <p class="must" id="must">* Indicates required question</p>
+  </div>
 
-  <div class="pc"><div class="crt">
-    <form id="form" autocomplete="off"></form>
+  <form id="form" autocomplete="off" novalidate></form>
 
-    <section id="young" hidden>
-      <h2 tabindex="-1">You can't apply yet</h2>
-      <p class="help">You need to be 13 or older to be a Mod. You can still play Project Abyssal.</p>
-    </section>
-
-    <section id="closed" hidden>
-      <h2 tabindex="-1">Mod applications aren't open yet</h2>
-      <p class="help">Check back soon.</p>
-    </section>
-
-    <section id="done" hidden>
-      <h2 tabindex="-1">Application submitted</h2>
-      <p class="help">The owner will read it and contact you on Discord if you're picked.</p>
-    </section>
-  </div></div>
+  <div class="card" id="young" hidden>You need to be 13 or older to be a Mod. You can still play Project Abyssal.</div>
+  <div class="card" id="closed" hidden>Mod applications aren't open yet. Check back soon.</div>
+  <div class="card" id="done" hidden>Your application has been submitted. The owner will read it and contact you on Discord if you're picked.</div>
 </main>
 
 <script src="assets/apps.js"></script>
@@ -131,67 +85,83 @@ button:disabled{opacity:.6;cursor:default}
   const colors=['#b6ffe0','#5cffd2','#2eeaf0','#35b8ff','#5b86ff','#8d68ff','#e06cf0'];
   $('title').innerHTML=`<svg class="px" viewBox="0 0 29 7" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="29" y1="0" y2="0">${colors.map((c,i)=>`<stop offset="${i/6}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="${d}" fill="#020a18" stroke="#020a18" stroke-width=".7" stroke-linejoin="round"/><path d="${d}" fill="url(#g)"/></svg>`;
 
-  // Build the four pages
+  // Build the four pages, one card per question
   const sections=PAGES.map((p,n)=>{
-    const s=el('section',{hidden:n>0},el('p',{className:'step',textContent:`Page ${n+1} of ${PAGES.length}`}),el('h2',{tabIndex:-1,textContent:p.name}));
-    if(p.help)s.append(el('p',{className:'help',textContent:p.help}));
+    const s=el('section',{hidden:n>0}),part=el('div',{className:'card part'},el('h2',{textContent:p.name}));
+    if(p.help)part.append(el('p',{textContent:p.help}));
+    s.append(part);
     p.items.forEach((it,i)=>{
-      const name=it.name=`q${n}_${i}`;
+      const name=it.name=`q${n}_${i}`,card=it.card=el('div',{className:'card q'});
+      const star=it.optional?'':el('span',{className:'star',textContent:' *'});
+      it.why=el('p',{className:'why',id:name+'_why',hidden:true});
       if(it.opts){
         const many=it.kind==='ticks';
-        s.append(el('fieldset',{className:'q'},el('legend',{textContent:it.q}),...it.opts.map(o=>
-          el('label',{className:'opt'},el('input',{type:many?'checkbox':'radio',name,value:o,required:true}),el('span',{textContent:o})))));
+        card.append(el('div',{className:'ask',id:name+'_ask',textContent:it.q}),...it.opts.map(o=>
+          el('label',{className:'opt'},el('input',{type:many?'checkbox':'radio',name,value:o}),el('span',{textContent:o}))));
+        card.setAttribute('role',many?'group':'radiogroup');
+        card.setAttribute('aria-labelledby',name+'_ask');
+        card.setAttribute('aria-describedby',name+'_why');
       }else{
-        const box=el(it.kind==='long'?'textarea':'input',{id:name,name,required:!it.optional,maxLength:it.kind==='long'?1500:60});
-        if(it.kind==='text')box.type='text';
-        const label=el('label',{className:'t',htmlFor:name,textContent:it.q});
-        if(it.optional)label.append(el('span',{className:'opt-note',textContent:' Optional'}));
-        s.append(el('div',{className:'q'},label,box));
+        const box=el(it.kind==='long'?'textarea':'input',{id:name,name,placeholder:'Your answer',maxLength:it.kind==='long'?1500:60});
+        if(it.kind==='text')box.type='text';else box.rows=1;
+        box.required=!it.optional;
+        box.setAttribute('aria-describedby',name+'_why');
+        card.append(el('label',{className:'ask',htmlFor:name,textContent:it.q}),box);
       }
+      card.querySelector('.ask').append(star);
+      card.append(it.why);s.append(card);
     });
     const nav=el('div',{className:'nav'});
     if(n)nav.append(el('button',{type:'button',textContent:'Back',onclick:()=>show(n-1)}));
-    nav.append(el('button',{type:'submit',className:'go',textContent:n<PAGES.length-1?'Next':'Submit'}));
+    nav.append(
+      el('button',{type:'submit',className:'go',textContent:n<PAGES.length-1?'Next':'Submit'}),
+      el('div',{className:'progress'},el('progress',{max:PAGES.length,value:n+1,ariaLabel:'Progress'}),el('span',{textContent:`Page ${n+1} of ${PAGES.length}`})),
+      el('button',{type:'button',className:'clear',textContent:'Clear form',onclick:()=>{
+        if(!confirm('Clear all your answers? This can\'t be undone.'))return;
+        form.reset();PAGES.forEach(p=>p.items.forEach(it=>mark(it,'')));show(0);
+      }}));
     s.append(nav,el('p',{className:'error',role:'alert'}));form.append(s);return s;
   });
 
   let page=0;
-  const reveal=box=>{
-    for(const b of [...sections,$('young'),$('done')])b.hidden=b!==box;
-    box.querySelector('h2').focus({preventScroll:true});
-    document.querySelector('.pc').scrollIntoView();
+  const jump=()=>{$('top').focus({preventScroll:true});scrollTo(0,0)};
+  const show=n=>{
+    page=n;sections.forEach((s,i)=>s.hidden=i!==n);
+    $('about').hidden=n>0;jump();
   };
-  const show=n=>{page=n;reveal(sections[n])};
-  const answers=()=>new FormData(form);
+  // Swaps the form for a single message
+  const finish=id=>{form.hidden=$('about').hidden=$('must').hidden=true;$(id).hidden=false;jump()};
 
-  // Checks only the page being looked at, and points at the first missing answer
-  const valid=s=>{
-    for(const f of s.querySelectorAll('input,textarea')){
-      f.setCustomValidity(f.type!=='radio'&&f.type!=='checkbox'&&f.required&&!f.value.trim()?'Please fill this in.':'');
-      if(!f.reportValidity())return false;
-    }
-    return true;
+  const mark=(it,why)=>{it.why.textContent=why;it.why.hidden=!why;it.card.classList.toggle('bad',!!why)};
+  const problem=it=>{
+    const got=new FormData(form).getAll(it.name).filter(v=>v.trim()).length;
+    if(it.kind==='ticks')return got<it.opts.length?'You need to tick every box':'';
+    return it.optional||got?'':'This is a required question';
   };
-  // No Google script connected yet, so don't let anyone fill it in for nothing
-  if(!APPS_URL){form.hidden=true;$('closed').hidden=false}
-
-  form.noValidate=true;
-  form.oninput=e=>e.target.setCustomValidity('');
+  form.oninput=e=>{
+    const it=PAGES[page].items.find(i=>i.name===e.target.name);
+    if(it&&!it.why.hidden)mark(it,problem(it));
+  };
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(!valid(sections[page]))return;
-    const a=answers(),age=PAGES[0].items.find(i=>i.q===AGE).name;
-    if(a.get(age)==='No'){form.reset();reveal($('young'));return}
+    const items=PAGES[page].items;
+    items.forEach(it=>mark(it,problem(it)));
+    const bad=items.find(it=>!it.why.hidden);
+    if(bad){bad.card.scrollIntoView();bad.card.querySelector('input,textarea').focus({preventScroll:true});return}
+    const a=new FormData(form);
+    if(a.get(PAGES[0].items.find(i=>i.q===AGE).name)==='No'){form.reset();finish('young');return}
     if(page<PAGES.length-1){show(page+1);return}
     const go=sections[page].querySelector('.go'),error=sections[page].querySelector('.error');
     go.disabled=true;go.textContent='Submitting...';error.textContent='';
     try{
       await askApps({action:'submit',answers:PAGES.flatMap(p=>p.items.map(it=>({page:p.name,q:it.q,a:a.getAll(it.name).map(v=>v.trim()).filter(Boolean).join('\n')})))});
-      form.reset();
-      reveal($('done'));
+      form.reset();finish('done');
     }catch(err){error.textContent=err.message}
     go.disabled=false;go.textContent='Submit';
   };
+
+  // No Google script connected yet, so don't let anyone fill it in for nothing
+  if(!APPS_URL)finish('closed');
 }
 </script>
 </body>

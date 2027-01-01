@@ -1,0 +1,61 @@
+/* Shared by the mod application and the staff page */
+:root{color-scheme:light;--blue:#0700c4;--ink:#202124;--gray:#5f6368;--line:#dadce0;--red:#c5221f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--blue)}
+body{margin:0;color:var(--ink);font:400 16px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1,h2{outline:none}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+main{max-width:672px;margin:auto;padding:12px 16px 64px}
+.back{display:inline-block;padding:10px 0;color:#fff}
+
+.banner{background:#02023a;border-radius:8px;padding:26px 24px}
+.px{display:block;width:min(100%,300px);height:auto;margin:auto;overflow:visible}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:12px}
+.head{border-top:10px solid #35b8ff}
+.head h1{font-size:32px;line-height:1.25;font-weight:500;overflow-wrap:anywhere}
+.head p{margin-top:12px}
+.head .must{border-top:1px solid var(--line);margin:18px -24px 0;padding:12px 24px 0}
+.must,.star{color:var(--red)}
+.part{padding:0;overflow:hidden}
+.part h2{background:#3a45ea;color:#fff;font-size:20px;font-weight:500;padding:12px 24px}
+.part p{padding:16px 24px}
+
+.q{scroll-margin-top:12px}
+.ask{display:block;font-size:17px;line-height:1.45;margin-bottom:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#2a21e8;cursor:pointer}
+.q input[type=text],.q input[type=password],.q textarea{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #80868b;border-radius:0;padding:8px 0;outline:none}
+.q input[type=text],.q input[type=password]{max-width:320px}
+.q input[type=text]:focus,.q input[type=password]:focus,.q textarea:focus{border-bottom-color:#2a21e8;box-shadow:0 1px 0 #2a21e8}
+.q textarea{resize:none;min-height:41px;field-sizing:content;overflow:auto}
+::placeholder{color:#70757a;opacity:1}
+.why{margin-top:14px;color:var(--red);font-size:15px}
+.bad{border-color:var(--red)}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.blank{color:var(--gray)}
+
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+button{font:inherit;font-weight:500;min-height:42px;padding:8px 24px;border-radius:6px;border:0;background:#fff;color:#1a12c9;cursor:pointer}
+button:hover{background:#e4e6ff}
+button:disabled{opacity:.55;cursor:default}
+.card button{background:#2a21e8;color:#fff}
+.card button:hover{background:#4a43f5}
+.nav .clear{margin-left:auto;background:none;color:#fff;padding:8px 10px}
+.nav .clear:hover{background:#ffffff26}
+.progress{display:flex;align-items:center;gap:12px;color:#fff}
+.progress progress{appearance:none;width:130px;height:10px;border:0;border-radius:5px;background:#ffffff40;overflow:hidden}
+progress::-webkit-progress-bar{background:#ffffff40}
+progress::-webkit-progress-value{background:#5cffd2}
+progress::-moz-progress-bar{background:#5cffd2}
+.error{margin-top:12px}
+.error:not(:empty){background:#fff;color:var(--red);border-radius:8px;padding:12px 24px}
+
+.list{list-style:none;margin:16px 0 0;padding:0}
+.list .row{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;text-align:left;background:none;color:inherit;font-weight:400;border-top:1px solid var(--line);border-radius:0;padding:12px 4px}
+.list .row:hover{background:#eef0ff}
+.list b{font-weight:500;overflow-wrap:anywhere}
+.list span{color:var(--gray)}
+@media(max-width:480px){.progress{order:3;width:100%}}
