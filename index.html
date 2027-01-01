@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--deep:#040f22;--water:#0c5468;--foam:#e2fbf7;--soft:#93c9d0;--screen:#03142a;--glow:#5cffd2}
+:root{color-scheme:dark;--deep:#0700c4;--water:#0700c4;--foam:#e2fbf7;--soft:#c3d4ff;--screen:#02023a;--glow:#5cffd2}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--deep)}
 body{margin:0;background:var(--deep);color:var(--foam);font:400 17px/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
@@ -22,7 +22,7 @@ a{color:inherit}
 .px{display:block;width:100%;height:auto;overflow:visible}
 
 /* first screen */
-.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;background:linear-gradient(100deg,#02022e,#06203c 70%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;background:var(--deep)}
 .hero img{display:block;width:100%;height:auto}
 .pic{position:relative;overflow:hidden}
 #water{position:absolute;inset:-3%;width:106%;height:106%;filter:blur(6px)}
@@ -39,11 +39,11 @@ a{color:inherit}
 
 /* the in-game computer */
 .install{background:var(--water);padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.pc{max-width:1080px;margin:auto;padding:clamp(12px,2vw,26px);border-radius:14px;background:linear-gradient(#4f8794,#2f6273);box-shadow:0 14px 0 #06303f}
-.crt{background:var(--screen);color:#c8f6f0;border-radius:8px;padding:clamp(22px,4vw,48px);box-shadow:inset 0 0 0 4px #010814}
+.pc{max-width:1080px;margin:auto;padding:clamp(12px,2vw,26px);border-radius:14px;background:linear-gradient(#5b6cff,#3a45ea);box-shadow:0 14px 0 #02006e}
+.crt{background:var(--screen);color:#c8f6f0;border-radius:8px;padding:clamp(22px,4vw,48px);box-shadow:inset 0 0 0 4px #01011c}
 .crt h2{color:var(--glow);font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:600}
 .crt ol{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.crt li{border-top:4px solid #1b6a78;padding-top:14px}
+.crt li{border-top:4px solid #3a45ea;padding-top:14px}
 .crt b{display:block;font-size:21px;font-weight:600;color:#fff}
 
 footer{padding:32px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;color:var(--soft);font-size:16px}
